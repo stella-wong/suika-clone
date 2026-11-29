@@ -23,6 +23,7 @@ class GameScene extends Phaser.Scene {
     this.load.image('ornament', '/assets/ornament.png');
     this.load.image('penguin', '/assets/penguin.png');
     this.load.image('bow', '/assets/bow.png');
+    this.load.image('mincePie', '/assets/mincePie.png');
     this.load.image('peppermint', '/assets/peppermint.png');
     this.load.image('boxBG', '/assets/box-bg.png');
   }
@@ -95,6 +96,7 @@ class GameScene extends Phaser.Scene {
       'gingerbread': 'ornament',
       'ornament': 'penguin',
       'penguin': 'bow',
+      'bow': 'mincePie',
     };
 
     // detect collision and merge
