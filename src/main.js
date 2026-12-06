@@ -32,6 +32,8 @@ class GameScene extends Phaser.Scene {
   }
 
   create () {
+    let canSpawn = true;
+
     const boxBG = this.add.image(400, 300, 'boxBG').setScale(0.5).setInteractive();
     const bounds = boxBG.getBounds();
     const wallThickness = 22;
@@ -60,7 +62,7 @@ class GameScene extends Phaser.Scene {
       bounds.bottom + wallThickness / 2,
       800,
       wallThickness,
-      { isStatic: true }
+      { isStatic: true, friction: 1, frictionStatic: 1 }
     );
 
     // initial current object, show at top of box
@@ -80,17 +82,32 @@ class GameScene extends Phaser.Scene {
 
     // spawn current object on click
     boxBG.on('pointerdown', (pointer) => {
-      const object = this.matter.add.image(pointer.x, 0, currObject);
-      object.setCircle();
-      object.setScale(0.5);
-      object.setData('type', currObject);
+      if (!canSpawn) return;
 
-      // replace current with next preview
-      currObject = nextObject;
-      currPreview.setTexture(currObject);
-      // new next object preview
-      nextObject = getRandomObject();
-      nextPreview.setTexture(nextObject);
+      canSpawn = false;
+      this.time.delayedCall(150, () => {
+        const object = this.matter.add.image(pointer.x, 0, currObject);
+        object.setCircle();
+        object.setScale(0.5);
+        object.setMass(1);
+        object.setFriction(1);
+        object.setFrictionStatic(1);
+        object.setData('type', currObject);
+        // remove current preview after drop
+        currPreview.setVisible(false);
+
+        this.time.delayedCall(500, () => {
+          // replace current with next preview
+          currObject = nextObject;
+          currPreview.setTexture(currObject);
+          currPreview.setVisible(true);
+          // new next object preview
+          nextObject = getRandomObject();
+          nextPreview.setTexture(nextObject);
+
+          canSpawn = true;
+        });
+      });
     });
 
     const mergePattern = {
@@ -129,6 +146,9 @@ class GameScene extends Phaser.Scene {
           const mergedObject = this.matter.add.image(x, y, mergeResult);
           mergedObject.setCircle();
           mergedObject.setScale(0.5);
+          mergedObject.setMass(1);
+          mergedObject.setFriction(1);
+          mergedObject.setFrictionStatic(1);
           mergedObject.setData('type', mergeResult);
         }
       });
