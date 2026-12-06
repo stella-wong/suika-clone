@@ -10,6 +10,33 @@ const objectOptions = [
   'penguin',
 ];
 
+const mergePattern = {
+  'gumdrop': 'bell',
+  'bell': 'gingerbread',
+  'gingerbread': 'ornament',
+  'ornament': 'penguin',
+  'penguin': 'bow',
+  'bow': 'mincePie',
+  'mincePie': 'snowman',
+  'snowman': 'sugarCookie',
+  'sugarCookie': 'wreath',
+  'wreath': 'peppermint',
+};
+
+const mergePoints = {
+  'gumdrop': 1,
+  'bell': 3,
+  'gingerbread': 6,
+  'ornament': 10,
+  'penguin': 15,
+  'bow': 21,
+  'mincePie': 28,
+  'snowman': 36,
+  'sugarCookie': 45,
+  'wreath': 55,
+  'peppermint': 66,
+};
+
 // return random game object
 function getRandomObject() {
   return objectOptions[Math.floor(Math.random() * objectOptions.length)];
@@ -33,6 +60,22 @@ class GameScene extends Phaser.Scene {
 
   create () {
     let canSpawn = true;
+
+    let score = 0;
+
+    const scoreLabel = this.add.text(90, 20, 'Score', {
+      fontSize: '30px',
+      fontStyle: 'bold',
+      color: '#ffffff',
+      fontFamily: 'Arial',
+    }).setOrigin(0.5, 0);
+
+    const scoreValue = this.add.text(90, 55, '0', {
+      fontSize: '45px',
+      fontStyle: 'bold',
+      color: '#ffffff',
+      fontFamily: 'Arial',
+    }).setOrigin(0.5, 0);
 
     const boxBG = this.add.image(400, 300, 'boxBG').setScale(0.5).setInteractive();
     const bounds = boxBG.getBounds();
@@ -110,19 +153,6 @@ class GameScene extends Phaser.Scene {
       });
     });
 
-    const mergePattern = {
-      'gumdrop': 'bell',
-      'bell': 'gingerbread',
-      'gingerbread': 'ornament',
-      'ornament': 'penguin',
-      'penguin': 'bow',
-      'bow': 'mincePie',
-      'mincePie': 'snowman',
-      'snowman': 'sugarCookie',
-      'sugarCookie': 'wreath',
-      'wreath': 'peppermint',
-    };
-
     // detect collision and merge
     this.matter.world.on('collisionstart', (event) => {
       event.pairs.forEach((pair) => {
@@ -137,6 +167,7 @@ class GameScene extends Phaser.Scene {
           const mergeResult = mergePattern[typeA];
           const x = Math.min(objectA.x, objectB.x);
           const y = Math.max(objectA.y, objectB.y);
+          score += mergePoints[typeA];
 
           objectA.destroy();
           objectB.destroy();
@@ -150,6 +181,7 @@ class GameScene extends Phaser.Scene {
           mergedObject.setFriction(1);
           mergedObject.setFrictionStatic(1);
           mergedObject.setData('type', mergeResult);
+          scoreValue.setText(score.toString());
         }
       });
     })
