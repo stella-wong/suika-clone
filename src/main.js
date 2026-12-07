@@ -1,6 +1,14 @@
 import './style.css'
 import Phaser from 'phaser';
 
+const textStyle = {
+  fontFamily: 'Arial',
+  fontStyle: 'bold',
+  color: '#ffffff',
+  stroke: '#0E9ACC',
+  strokeThickness: 7,
+};
+
 // game object options
 const objectOptions = [
   'gumdrop',
@@ -60,26 +68,25 @@ class GameScene extends Phaser.Scene {
 
   create () {
     let canSpawn = true;
+    this.score = 0;
 
-    let score = 0;
-
-    const scoreLabel = this.add.text(90, 20, 'Score', {
+    // score label
+    this.add.text(90, 20, 'Score', {
+      ...textStyle,
       fontSize: '30px',
-      fontStyle: 'bold',
-      color: '#ffffff',
-      fontFamily: 'Arial',
     }).setOrigin(0.5, 0);
 
-    const scoreValue = this.add.text(90, 55, '0', {
+    const scoreValue = this.add.text(90, 100, '0', {
+      ...textStyle,
       fontSize: '45px',
-      fontStyle: 'bold',
-      color: '#ffffff',
-      fontFamily: 'Arial',
-    }).setOrigin(0.5, 0);
+    }).setOrigin(0.5, 0.5);
 
     const boxBG = this.add.image(400, 300, 'boxBG').setScale(0.5).setInteractive();
     const bounds = boxBG.getBounds();
     const wallThickness = 22;
+
+    this.gameOverY = 0;
+    this.isGameOver = false;
 
     // left wall
     this.matter.add.rectangle(
@@ -110,26 +117,33 @@ class GameScene extends Phaser.Scene {
 
     // initial current object, show at top of box
     let currObject = getRandomObject();
-    const currPreview = this.add.image(bounds.centerX, 0, currObject);
+    const currPreview = this.add.image(bounds.centerX, bounds.top, currObject);
     currPreview.setScale(0.5);
     // follow cursor
     this.input.on('pointermove', (pointer) => {
       const newX = Phaser.Math.Clamp(pointer.x, bounds.left, bounds.right);
-      currPreview.setPosition(newX, 0);
+      currPreview.setPosition(newX, bounds.top);
     });
+
+    // next label
+    this.add.text(bounds.right + 100, 20, 'Next', {
+      ...textStyle,
+      fontSize: '30px',
+    }).setOrigin(0.5, 0);
 
     // initial next object, show at top right
     let nextObject = getRandomObject();
-    const nextPreview = this.add.image(bounds.right + 100, 0, nextObject);
+    const nextPreview = this.add.image(bounds.right + 100, 100, nextObject);
     nextPreview.setScale(0.5);
 
     // spawn current object on click
     boxBG.on('pointerdown', (pointer) => {
       if (!canSpawn) return;
+      if (this.isGameOver) return;
 
       canSpawn = false;
       this.time.delayedCall(150, () => {
-        const object = this.matter.add.image(pointer.x, 0, currObject);
+        const object = this.matter.add.image(pointer.x, bounds.top, currObject);
         object.setCircle();
         object.setScale(0.5);
         object.setMass(1);
@@ -139,7 +153,7 @@ class GameScene extends Phaser.Scene {
         // remove current preview after drop
         currPreview.setVisible(false);
 
-        this.time.delayedCall(500, () => {
+        this.time.delayedCall(400, () => {
           // replace current with next preview
           currObject = nextObject;
           currPreview.setTexture(currObject);
@@ -167,7 +181,7 @@ class GameScene extends Phaser.Scene {
           const mergeResult = mergePattern[typeA];
           const x = Math.min(objectA.x, objectB.x);
           const y = Math.max(objectA.y, objectB.y);
-          score += mergePoints[typeA];
+          this.score += mergePoints[typeA];
 
           objectA.destroy();
           objectB.destroy();
@@ -181,10 +195,55 @@ class GameScene extends Phaser.Scene {
           mergedObject.setFriction(1);
           mergedObject.setFrictionStatic(1);
           mergedObject.setData('type', mergeResult);
-          scoreValue.setText(score.toString());
+          scoreValue.setText(this.score.toString());
         }
       });
     })
+  }
+
+  update () {
+    if (this.isGameOver) return;
+    this.matter.world.localWorld.bodies.forEach((body) => {
+      const object = body.gameObject;
+      if (!object) return;
+      if (object.getBounds().top < this.gameOverY) {
+        this.endGame();
+      }
+    });
+  }
+
+  endGame () {
+    if (this.isGameOver) return;
+    
+    this.isGameOver = true;
+
+    this.add.rectangle(400, 300, 250, 250, 0x0E9ACC, 1);
+
+    this.add.text(400, 220, 'Game Over!', {
+      ...textStyle,
+      fontSize: '30px',
+    }).setOrigin(0.5);
+
+    this.add.text(400, 260, 'Your Score:', {
+      ...textStyle,
+      fontSize: '20px',
+    }).setOrigin(0.5);
+
+    this.add.text(400, 300, this.score.toString(), {
+      ...textStyle,
+      fontSize: '30px',
+    }).setOrigin(0.5);
+
+    const playAgain = this.add.text(400, 360, 'Play Again', {
+      ...textStyle,
+      fontSize: '20px',
+      backgroundColor: '#BDDFED',
+      padding: { x: 20, y: 12 },
+    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+
+    playAgain.on('pointerdown', () => {
+      this.scene.restart();
+    });
   }
 }
 
