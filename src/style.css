@@ -1,7 +1,24 @@
+body {
+  font-family: Arial;
+  background-color: #a1e0c6;
+}
+
+.game-header {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
 main {
   display: flex;
   justify-content: center;
   align-items: center;
+  margin-top: 50px;
 }
 
 #game-container {

@@ -63,7 +63,7 @@ class GameScene extends Phaser.Scene {
     this.load.image('sugarCookie', '/assets/sugarCookie.png');
     this.load.image('wreath', '/assets/wreath.png');
     this.load.image('peppermint', '/assets/peppermint.png');
-    this.load.image('boxBG', '/assets/box-bg.png');
+    this.load.image('gameBox', '/assets/gameBox.png');
   }
 
   create () {
@@ -81,16 +81,16 @@ class GameScene extends Phaser.Scene {
       fontSize: '45px',
     }).setOrigin(0.5, 0.5);
 
-    const boxBG = this.add.image(400, 300, 'boxBG').setScale(0.5).setInteractive();
-    const bounds = boxBG.getBounds();
-    const wallThickness = 22;
+    const gameBox = this.add.image(400, 300, 'gameBox').setScale(0.5).setInteractive();
+    const bounds = gameBox.getBounds();
+    const wallThickness = 11;
 
-    this.gameOverY = 0;
+    this.gameOverY = bounds.top - 35;
     this.isGameOver = false;
 
     // left wall
     this.matter.add.rectangle(
-      bounds.left - wallThickness / 2,
+      bounds.left + wallThickness / 2,
       300,
       wallThickness,
       600,
@@ -99,7 +99,7 @@ class GameScene extends Phaser.Scene {
 
     // right wall
     this.matter.add.rectangle(
-      bounds.right + wallThickness / 2,
+      bounds.right - wallThickness / 2,
       300,
       wallThickness,
       600,
@@ -109,7 +109,7 @@ class GameScene extends Phaser.Scene {
     // floor
     this.matter.add.rectangle(
       400,
-      bounds.bottom + wallThickness / 2,
+      bounds.bottom - wallThickness / 2,
       800,
       wallThickness,
       { isStatic: true, friction: 1, frictionStatic: 1 }
@@ -117,12 +117,12 @@ class GameScene extends Phaser.Scene {
 
     // initial current object, show at top of box
     let currObject = getRandomObject();
-    const currPreview = this.add.image(bounds.centerX, bounds.top, currObject);
+    const currPreview = this.add.image(bounds.centerX, bounds.top + 13, currObject);
     currPreview.setScale(0.5);
     // follow cursor
     this.input.on('pointermove', (pointer) => {
       const newX = Phaser.Math.Clamp(pointer.x, bounds.left, bounds.right);
-      currPreview.setPosition(newX, bounds.top);
+      currPreview.setPosition(newX, bounds.top + 13);
     });
 
     // next label
@@ -137,13 +137,21 @@ class GameScene extends Phaser.Scene {
     nextPreview.setScale(0.5);
 
     // spawn current object on click
-    boxBG.on('pointerdown', (pointer) => {
+    gameBox.on('pointerdown', (pointer) => {
       if (!canSpawn) return;
       if (this.isGameOver) return;
 
       canSpawn = false;
       this.time.delayedCall(150, () => {
-        const object = this.matter.add.image(pointer.x, bounds.top, currObject);
+        let spawnX = pointer.x;
+        // spawn object within walls
+        if (spawnX < bounds.left + 11) {
+          spawnX = bounds.left + 11;
+        } else if (spawnX > bounds.right - 11) {
+          spawnX = bounds.right - 11;
+        }
+
+        const object = this.matter.add.image(spawnX, bounds.top + 10, currObject);
         object.setCircle();
         object.setScale(0.5);
         object.setMass(1);
@@ -179,9 +187,11 @@ class GameScene extends Phaser.Scene {
 
         if (typeA == typeB) {
           const mergeResult = mergePattern[typeA];
-          const x = Math.min(objectA.x, objectB.x);
-          const y = Math.max(objectA.y, objectB.y);
           this.score += mergePoints[typeA];
+
+          // merge coordinates
+          const x = (objectA.x + objectB.x) / 2;
+          const y = Math.max(objectA.y, objectB.y);
 
           objectA.destroy();
           objectB.destroy();
@@ -250,18 +260,18 @@ class GameScene extends Phaser.Scene {
 const config = {
   type: Phaser.AUTO,
   parent: 'game-container',
-  backgroundColor: '#84d0b0',
+  backgroundColor: '#a1e0c6',
   scale: {
     width: 800,
-    height: 600,
+    height: 560,
     mode: Phaser.Scale.FIT,
-    autoCenter: Phaser.Scale.CENTER_BOTH,
+    autoCenter: Phaser.Scale.CENTER_HORIZONTALLY,
   },
   physics: {
     default: 'matter',
     matter: {
       gravity: { y: 1 },
-      debug: true,
+      debug: false,
     },
   },
   scene: GameScene,
