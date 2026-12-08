@@ -90,18 +90,18 @@ class GameScene extends Phaser.Scene {
 
     // left wall
     this.matter.add.rectangle(
-      bounds.left + wallThickness / 2,
+      bounds.left - 50 + wallThickness,
       300,
-      wallThickness,
+      100,
       600,
       { isStatic: true }
     );
 
     // right wall
     this.matter.add.rectangle(
-      bounds.right - wallThickness / 2,
+      bounds.right + 50 - wallThickness,
       300,
-      wallThickness,
+      100,
       600,
       { isStatic: true }
     );
@@ -143,15 +143,7 @@ class GameScene extends Phaser.Scene {
 
       canSpawn = false;
       this.time.delayedCall(150, () => {
-        let spawnX = pointer.x;
-        // spawn object within walls
-        if (spawnX < bounds.left + 11) {
-          spawnX = bounds.left + 11;
-        } else if (spawnX > bounds.right - 11) {
-          spawnX = bounds.right - 11;
-        }
-
-        const object = this.matter.add.image(spawnX, bounds.top + 10, currObject);
+        const object = this.matter.add.image(pointer.x, bounds.top + 10, currObject);
         object.setCircle();
         object.setScale(0.5);
         object.setMass(1);

@@ -1,11 +1,13 @@
 # Christmas-Themed Suika-Clone
 
-Play at `https://stella-wong.github.io/suika-clone/`.
+Play here: https://stella-wong.github.io/suika-clone/
 
+To run locally:\
+Run these commands in terminal.
 ```
 npm install
 npm install phaser
 npm run dev
 ```
 
-open `http://localhost:5173/`
+Open `http://localhost:5173/suika-clone/`
