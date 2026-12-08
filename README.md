@@ -1,5 +1,7 @@
 # Christmas-Themed Suika-Clone
 
+Play at `https://stella-wong.github.io/suika-clone/`.
+
 ```
 npm install
 npm install phaser
