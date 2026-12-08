@@ -52,18 +52,18 @@ function getRandomObject() {
 
 class GameScene extends Phaser.Scene {
   preload () {
-    this.load.image('gumdrop', '/assets/gumdrop.png');
-    this.load.image('bell', '/assets/bell.png');
-    this.load.image('gingerbread', '/assets/gingerbread.png');
-    this.load.image('ornament', '/assets/ornament.png');
-    this.load.image('penguin', '/assets/penguin.png');
-    this.load.image('bow', '/assets/bow.png');
-    this.load.image('mincePie', '/assets/mincePie.png');
-    this.load.image('snowman', '/assets/snowman.png');
-    this.load.image('sugarCookie', '/assets/sugarCookie.png');
-    this.load.image('wreath', '/assets/wreath.png');
-    this.load.image('peppermint', '/assets/peppermint.png');
-    this.load.image('gameBox', '/assets/gameBox.png');
+    this.load.image('gumdrop', `${import.meta.env.BASE_URL}assets/gumdrop.png`);
+    this.load.image('bell', `${import.meta.env.BASE_URL}assets/bell.png`);
+    this.load.image('gingerbread', `${import.meta.env.BASE_URL}assets/gingerbread.png`);
+    this.load.image('ornament', `${import.meta.env.BASE_URL}assets/ornament.png`);
+    this.load.image('penguin', `${import.meta.env.BASE_URL}assets/penguin.png`);
+    this.load.image('bow', `${import.meta.env.BASE_URL}assets/bow.png`);
+    this.load.image('mincePie', `${import.meta.env.BASE_URL}assets/mincePie.png`);
+    this.load.image('snowman', `${import.meta.env.BASE_URL}assets/snowman.png`);
+    this.load.image('sugarCookie', `${import.meta.env.BASE_URL}assets/sugarCookie.png`);
+    this.load.image('wreath', `${import.meta.env.BASE_URL}assets/wreath.png`);
+    this.load.image('peppermint', `${import.meta.env.BASE_URL}assets/peppermint.png`);
+    this.load.image('gameBox', `${import.meta.env.BASE_URL}assets/gameBox.png`);
   }
 
   create () {
