@@ -64,22 +64,12 @@ class GameScene extends Phaser.Scene {
     this.load.image('wreath', `${import.meta.env.BASE_URL}assets/wreath.png`);
     this.load.image('peppermint', `${import.meta.env.BASE_URL}assets/peppermint.png`);
     this.load.image('gameBox', `${import.meta.env.BASE_URL}assets/gameBox.png`);
+    this.load.image('bubble', `${import.meta.env.BASE_URL}assets/bubble.png`);
   }
 
   create () {
     let canSpawn = true;
     this.score = 0;
-
-    // score label
-    this.add.text(90, 20, 'Score', {
-      ...textStyle,
-      fontSize: '30px',
-    }).setOrigin(0.5, 0);
-
-    const scoreValue = this.add.text(90, 100, '0', {
-      ...textStyle,
-      fontSize: '45px',
-    }).setOrigin(0.5, 0.5);
 
     const gameBox = this.add.image(400, 300, 'gameBox').setScale(0.5).setInteractive();
     const bounds = gameBox.getBounds();
@@ -87,6 +77,21 @@ class GameScene extends Phaser.Scene {
 
     this.gameOverY = bounds.top - 35;
     this.isGameOver = false;
+
+    // transparent bubbles
+    this.add.image(90, 110, 'bubble').setScale(0.5);
+    this.add.image(bounds.right + 100, 110, 'bubble').setScale(0.5);
+
+    // score label
+    this.add.text(90, 20, 'Score', {
+      ...textStyle,
+      fontSize: '30px',
+    }).setOrigin(0.5, 0);
+
+    const scoreValue = this.add.text(90, 110, '0', {
+      ...textStyle,
+      fontSize: '30px',
+    }).setOrigin(0.5, 0.5);
 
     // left wall
     this.matter.add.rectangle(
@@ -133,7 +138,7 @@ class GameScene extends Phaser.Scene {
 
     // initial next object, show at top right
     let nextObject = getRandomObject();
-    const nextPreview = this.add.image(bounds.right + 100, 100, nextObject);
+    const nextPreview = this.add.image(bounds.right + 100, 110, nextObject);
     nextPreview.setScale(0.5);
 
     // spawn current object on click
