@@ -151,7 +151,6 @@ class GameScene extends Phaser.Scene {
         const object = this.matter.add.image(pointer.x, bounds.top + 10, currObject);
         object.setCircle();
         object.setScale(0.5);
-        object.setMass(1);
         object.setFriction(1);
         object.setFrictionStatic(1);
         object.setData('type', currObject);
@@ -215,7 +214,6 @@ class GameScene extends Phaser.Scene {
           const mergedObject = this.matter.add.image(x, y, mergeResult);
           mergedObject.setCircle();
           mergedObject.setScale(0.5);
-          mergedObject.setMass(1);
           mergedObject.setFriction(1);
           mergedObject.setFrictionStatic(1);
           mergedObject.setData('type', mergeResult);
@@ -244,29 +242,29 @@ class GameScene extends Phaser.Scene {
     
     this.isGameOver = true;
 
-    this.add.rectangle(400, 300, 250, 250, 0x0E9ACC, 1);
+    this.add.rectangle(400, 300, 250, 250, 0x0E9ACC, 1).setDepth(101);
 
     this.add.text(400, 220, 'Game Over!', {
       ...textStyle,
       fontSize: '30px',
-    }).setOrigin(0.5);
+    }).setOrigin(0.5).setDepth(102);
 
     this.add.text(400, 260, 'Your Score:', {
       ...textStyle,
       fontSize: '20px',
-    }).setOrigin(0.5);
+    }).setOrigin(0.5).setDepth(102);
 
     this.add.text(400, 300, this.score.toString(), {
       ...textStyle,
       fontSize: '30px',
-    }).setOrigin(0.5);
+    }).setOrigin(0.5).setDepth(102);
 
     const playAgain = this.add.text(400, 360, 'Play Again', {
       ...textStyle,
       fontSize: '20px',
       backgroundColor: '#BDDFED',
       padding: { x: 20, y: 12 },
-    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    }).setOrigin(0.5).setInteractive({ useHandCursor: true }).setDepth(102);
 
     playAgain.on('pointerdown', () => {
       this.scene.restart();
