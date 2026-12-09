@@ -167,6 +167,23 @@ class GameScene extends Phaser.Scene {
       });
     });
 
+    // sparkle puff effect when 2 objects merge
+    const sparklePuff = this.make.graphics({ x: 0, y: 0, add: false });
+    sparklePuff.fillStyle(0xffffff);
+    sparklePuff.fillCircle(4, 4, 4);
+    sparklePuff.generateTexture('sparkle', 8, 8);
+    sparklePuff.destroy();
+
+    this.mergeSparkle = this.add.particles(0, 0, 'sparkle', {
+      speed: { min: 40, max: 150 },
+      scale: { start: 1, end: 0 },
+      alpha: { start: 1, end: 0 },
+      lifespan: 400,
+      emitting: false,
+    });
+    // sparkles appear in front of objects
+    this.mergeSparkle.setDepth(100);
+
     // detect collision and merge
     this.matter.world.on('collisionstart', (event) => {
       event.pairs.forEach((pair) => {
@@ -197,6 +214,9 @@ class GameScene extends Phaser.Scene {
           mergedObject.setFriction(1);
           mergedObject.setFrictionStatic(1);
           mergedObject.setData('type', mergeResult);
+          mergedObject.setDepth(10);
+
+          this.mergeSparkle.explode(12, x, y);
           scoreValue.setText(this.score.toString());
         }
       });
