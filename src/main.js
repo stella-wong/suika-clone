@@ -65,6 +65,7 @@ class GameScene extends Phaser.Scene {
     this.load.image('peppermint', `${import.meta.env.BASE_URL}assets/peppermint.png`);
     this.load.image('gameBox', `${import.meta.env.BASE_URL}assets/gameBox.png`);
     this.load.image('bubble', `${import.meta.env.BASE_URL}assets/bubble.png`);
+    this.load.image('evolutionArrow', `${import.meta.env.BASE_URL}assets/evolutionArrow.png`);
   }
 
   create () {
@@ -81,6 +82,20 @@ class GameScene extends Phaser.Scene {
     // transparent bubbles
     this.add.image(90, 110, 'bubble').setScale(0.5);
     this.add.image(bounds.right + 100, 110, 'bubble').setScale(0.5);
+
+    // evolution of objects
+    this.add.image(bounds.right + 100, 300, 'evolutionArrow').setScale(0.5);
+    this.add.image(bounds.right + 128, 253, 'gumdrop').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 149, 272, 'bell').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 155, 300, 'gingerbread').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 149, 328, 'ornament').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 128, 347, 'penguin').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 100, 355, 'bow').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 72, 347, 'mincePie').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 51, 328, 'snowman').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 45, 300, 'sugarCookie').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 51, 272, 'wreath').setDisplaySize(20, 20);
+    this.add.image(bounds.right + 72, 253, 'peppermint').setDisplaySize(20, 20);
 
     // score label
     this.add.text(90, 20, 'Score', {
@@ -99,7 +114,7 @@ class GameScene extends Phaser.Scene {
       300,
       100,
       600,
-      { isStatic: true }
+      { isStatic: true, friction: 1, frictionStatic: 1 }
     );
 
     // right wall
@@ -108,7 +123,7 @@ class GameScene extends Phaser.Scene {
       300,
       100,
       600,
-      { isStatic: true }
+      { isStatic: true, friction: 1, frictionStatic: 1 }
     );
 
     // floor
